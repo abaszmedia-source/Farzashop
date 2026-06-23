@@ -28,13 +28,17 @@
     <!-- NAVIGATION BAR -->
     <nav class="bg-white p-4 sm:p-6 shadow-sm sticky top-0 z-50">
         <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
-            <div class="text-center sm:text-left">
-                <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Farza<span class="text-indigo-600">Shop & Art</span></h1>
-                <p class="text-[11px] text-gray-500 mt-1 flex items-center justify-center sm:justify-start gap-1">
-                    <!-- Icon Pin Lokasi SVG -->
-                    <svg class="w-3 h-3 text-indigo-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                    Dusun Sidodadi RT 02 RW 03 Desa Sentonorejo Kecamatan Trowulan Kabupaten Mojokerto
-                </p>
+            <div class="flex flex-col sm:flex-row items-center gap-3 text-center sm:text-left">
+                <!-- LOGO TOKO -->
+                <img src="50x50 (mini).png" alt="Logo Farza Shop & Art" class="w-12 h-12 rounded-full object-cover shadow-sm border border-gray-100 shrink-0">
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Farza<span class="text-indigo-600">Shop & Art</span></h1>
+                    <p class="text-[11px] text-gray-500 mt-0.5 flex items-center justify-center sm:justify-start gap-1">
+                        <!-- Icon Pin Lokasi SVG -->
+                        <svg class="w-3 h-3 text-indigo-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        Dusun Sidodadi RT 02 RW 03 Desa Sentonorejo Kecamatan Trowulan Kabupaten Mojokerto
+                    </p>
+                </div>
             </div>
             <button id="authBtn" onclick="handleAuth()" class="bg-gray-900 text-white px-5 py-2 rounded-full text-xs sm:text-sm font-medium hover:bg-indigo-600 transition-all shadow-sm">Login Admin</button>
         </div>
@@ -181,7 +185,6 @@
         let currentFilter = 'Semua';
 
         document.addEventListener("DOMContentLoaded", () => {
-            // Pengondisian awal agar field file required di mode normal
             document.getElementById('pFotoFile').required = true;
             renderGrid('Semua');
         });
@@ -238,7 +241,7 @@
                     isAdmin = true;
                     document.getElementById('adminPanel').classList.remove('hidden');
                     document.getElementById('authBtn').innerText = "Logout Admin";
-                    document.getElementById('authBtn').classList.replace('bg-gray-950', 'bg-red-600');
+                    document.getElementById('authBtn').classList.replace('bg-gray-900', 'bg-red-600');
                     renderGrid(currentFilter);
                 } else if (password !== null) {
                     alert("Password salah!");
@@ -248,7 +251,7 @@
                 resetFormAdmin();
                 document.getElementById('adminPanel').classList.add('hidden');
                 document.getElementById('authBtn').innerText = "Login Admin";
-                document.getElementById('authBtn').classList.replace('bg-red-600', 'bg-gray-950');
+                document.getElementById('authBtn').classList.replace('bg-red-600', 'bg-gray-900');
                 renderGrid(currentFilter);
             }
         }
@@ -264,7 +267,6 @@
             const fileInput = document.getElementById('pFotoFile');
             const file = fileInput.files[0];
 
-            // Aksi Jika Ada File Foto Baru di-Upload
             if (file) {
                 const reader = new FileReader();
                 reader.onloadend = function() {
@@ -273,7 +275,6 @@
                 };
                 reader.readAsDataURL(file);
             } else {
-                // Mode Edit Tanpa Mengubah Foto Lama
                 if (pId) {
                     const existingProduct = products.find(p => p.id == pId);
                     const oldFoto = existingProduct ? existingProduct.foto : '';
@@ -284,10 +285,8 @@
             }
         }
 
-        // Eksekutor Penyimpanan ke LocalStorage
         function processSaveOrUpdate(id, nama, kategori, harga, fotoData) {
             if (id) {
-                // 1. Logika EDIT / UPDATE
                 products = products.map(p => {
                     if (p.id == id) {
                         return { id: p.id, nama, kategori, harga, foto: fotoData };
@@ -296,7 +295,6 @@
                 });
                 alert('Produk Berhasil Diperbarui!');
             } else {
-                // 2. Logika TAMBAH BARU
                 const newProduct = {
                     id: Date.now(),
                     nama,
@@ -313,32 +311,26 @@
             renderGrid(currentFilter);
         }
 
-        // FUNGSI MEMicu MODE EDIT (Naikkan Data ke Form)
         function editP(id) {
             const prod = products.find(p => p.id == id);
             if (!prod) return;
 
-            // Isi nilai form dengan data produk terpilih
             document.getElementById('pId').value = prod.id;
             document.getElementById('pNama').value = prod.nama;
             document.getElementById('pKategori').value = prod.kategori;
             document.getElementById('pHarga').value = prod.harga;
             
-            // Ubah tampilan form ke mode Edit
             document.getElementById('formTitle').innerText = "Edit Data Produk";
             document.getElementById('submitBtn').innerText = "Update Produk";
             document.getElementById('submitBtn').classList.replace('bg-indigo-600', 'bg-amber-500');
             document.getElementById('submitBtn').classList.replace('hover:bg-indigo-700', 'hover:bg-amber-600');
             document.getElementById('cancelEditBtn').classList.remove('hidden');
             
-            // Foto tidak wajib diisi ulang saat mengedit
             document.getElementById('pFotoFile').required = false;
 
-            // Scroll otomatis ke area form admin agar nyaman
             window.scrollTo({ top: document.getElementById('adminPanel').offsetTop - 100, behavior: 'smooth' });
         }
 
-        // RESET FORM KEMBALI KE MODE TAMBAH NORMAL
         function resetFormAdmin() {
             document.getElementById('productForm').reset();
             document.getElementById('pId').value = "";
@@ -352,12 +344,10 @@
             document.getElementById('pFotoFile').required = true;
         }
 
-        // FUNGSI HAPUS PRODUK
         function deleteP(id) {
             if (confirm("Apakah Anda yakin ingin menghapus produk ini?")) {
                 products = products.filter(p => p.id !== id);
                 localStorage.setItem('products', JSON.stringify(products));
-                // Jika sedang mengedit produk yang dihapus, reset formnya
                 if(document.getElementById('pId').value == id) {
                     resetFormAdmin();
                 }
