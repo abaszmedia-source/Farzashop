@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farza Shop & Art | Katalog</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Fungsi untuk toggle dropdown melayang
+        function toggleDropdown(id) {
+            document.querySelectorAll('.dropdown-menu').forEach(el => {
+                if(el.id !== id) el.classList.add('hidden');
+            });
+            const menu = document.getElementById(id);
+            if(menu) menu.classList.toggle('hidden');
+        }
+
+        // Menutup dropdown jika klik di luar menu
+        window.onclick = function(event) {
+            if (!event.target.matches('.btn-dropdown')) {
+                document.querySelectorAll('.dropdown-menu').forEach(el => el.classList.add('hidden'));
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 min-h-screen pb-20 text-gray-800">
+
+    <!-- NAVIGATION BAR -->
+    <nav class="bg-white p-4 sm:p-6 shadow-sm sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="text-center sm:text-left">
+                <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Farza<span class="text-indigo-600">Shop & Art</span></h1>
+                <p class="text-[11px] text-gray-500 mt-1 flex items-center justify-center sm:justify-start gap-1">
+                    <!-- Icon Pin Lokasi SVG -->
+                    <svg class="w-3 h-3 text-indigo-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    Dusun Sidodadi RT 02 RW 03 Desa Sentonorejo Kecamatan Trowulan Kabupaten Mojokerto
+                </p>
+            </div>
+            <button id="authBtn" onclick="handleAuth()" class="bg-gray-900 text-white px-5 py-2 rounded-full text-xs sm:text-sm font-medium hover:bg-indigo-600 transition-all shadow-sm">Login Admin</button>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTAINER -->
+    <main class="max-w-6xl mx-auto p-4 sm:p-6">
+        
+        <!-- ADMIN PANEL (INPUT & EDIT FORM DENGAN UPLOAD FILE) -->
+        <div id="adminPanel" class="hidden bg-white p-6 sm:p-8 rounded-3xl shadow-md border border-gray-100 mb-10 transition-all">
+            <div class="flex justify-between items-center mb-6">
+                <h2 id="formTitle" class="text-xl font-bold text-gray-900">Kelola Produk (Admin)</h2>
+                <span class="bg-indigo-100 text-indigo-700 text-xs px-3 py-1 rounded-full font-semibold">Mode Aktif</span>
+            </div>
+            
+            <form id="productForm" onsubmit="saveProduct(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Input Hidden untuk menyimpan ID saat mode edit -->
+                <input type="hidden" id="pId">
+                
+                <div>
+                    <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Nama Produk</label>
+                    <input type="text" id="pNama" required class="w-full p-3 border border-gray-200 rounded-xl focus:outline-none focus:border-indigo-500 bg-gray-50 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Kategori</label>
+                    <select id="pKategori" required class="w-full p-3 border border-gray-200 rounded-xl focus:outline-none focus:border-indigo-500 bg-gray-50 text-sm">
+                        <optgroup label="Amplop">
+                            <option value="Amplop Kecil Portrait">Amplop Kecil Portrait</option>
+                            <option value="Amplop Besar Portrait">Amplop Besar Portrait</option>
+                            <option value="Amplop Kecil Landscape">Amplop Kecil Landscape</option>
+                            <option value="Amplop Besar Landscape">Amplop Besar Landscape</option>
+                        </optgroup>
+                        <optgroup label="Buket">
+                            <option value="Buket Uang">Buket Uang</option>
+                            <option value="Buket Kain">Buket Kain</option>
+                            <option value="Buket Jajan">Buket Jajan</option>
+                            <option value="Buket Barang">Buket Barang</option>
+                        </optgroup>
+                        <optgroup label="Hantaran">
+                            <option value="Hantaran Lamaran">Hantaran Lamaran</option>
+                            <option value="Hantaran Pernikahan">Hantaran Pernikahan</option>
+                            <option value="Hantaran Bayi">Hantaran Bayi</option>
+                        </optgroup>
+                        <optgroup label="Undangan">
+                            <option value="Undangan Softcover">Undangan Softcover</option>
+                            <option value="Undangan HVS">Undangan HVS</option>
+                        </optgroup>
+                        <optgroup label="Henna">
+                            <option value="Henna Putih">Henna Putih</option>
+                            <option value="Henna Marron">Henna Marron</option>
+                            <option value="Henna Emas">Henna Emas</option>
+                        </optgroup>
+                        <option value="Mahar Pernikahan">Mahar Pernikahan</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Harga (Rupiah)</label>
+                    <input type="number" id="pHarga" required class="w-full p-3 border border-gray-200 rounded-xl focus:outline-none focus:border-indigo-500 bg-gray-50 text-sm" placeholder="Contoh: 50000">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Upload Foto Produk <span id="fotoNotice" class="text-gray-400 font-normal lowercase">(kosongkan jika tidak ingin diubah saat edit)</span></label>
+                    <input type="file" id="pFotoFile" accept="image/*" class="w-full p-2 border border-gray-200 rounded-xl focus:outline-none focus:border-indigo-500 bg-gray-50 text-sm file:mr-4 file:py-1.5 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100">
+                </div>
+                <div class="md:col-span-2 mt-2 flex gap-2">
+                    <button type="submit" id="submitBtn" class="flex-1 bg-indigo-600 text-white py-3 rounded-xl font-bold text-sm hover:bg-indigo-700 transition shadow-sm">Simpan Produk</button>
+                    <button type="button" id="cancelEditBtn" onclick="resetFormAdmin()" class="hidden bg-gray-200 text-gray-700 px-6 py-3 rounded-xl font-bold text-sm hover:bg-gray-300 transition">Batal</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- CATEGORY NAVIGATION FILTERS -->
+        <div class="flex gap-2 sm:gap-3 mb-10 overflow-x-visible pb-2">
+            <button onclick="renderGrid('Semua')" class="px-5 py-2 bg-gray-900 text-white rounded-full text-sm hover:bg-gray-800 transition shrink-0">Semua</button>
+            
+            <div class="relative inline-block text-left">
+                <button onclick="toggleDropdown('menu-amplop'); event.stopPropagation();" class="btn-dropdown px-5 py-2 bg-white border rounded-full text-sm hover:bg-indigo-50 transition shrink-0">Amplop ▾</button>
+                <div id="menu-amplop" class="dropdown-menu hidden absolute left-0 mt-2 w-48 rounded-2xl shadow-xl bg-white border border-gray-100 z-40 p-1.5">
+                    <button onclick="renderGrid('Amplop Kecil Portrait')" class="block w-full text-left px-4 py-2.5 hover:bg-indigo-50 rounded-xl text-sm">Kecil Portrait</button>
+                    <button onclick="renderGrid('Amplop Besar Portrait')" class="block w-full text-left px-4 py-2.5 hover:bg-indigo-50 rounded-xl text-sm">Besar Portrait</button>
+                    <button onclick="renderGrid('Amplop Kecil Landscape')" class="block w-full text-left px-4 py-2.5 hover:bg-indigo-50 rounded-xl text-sm">Kecil Landscape</button>
+                    <button onclick="renderGrid('Amplop Besar Landscape')" class="block w-full text-left px-4 py-2.5 hover:bg-indigo-50 rounded-xl text-sm">Besar Landscape</button>
+                </div>
+            </div>
+
+            <div class="relative inline-block text-left">
+                <button onclick="toggleDropdown('menu-buket'); event.stopPropagation();" class="btn-dropdown px-5 py-2 bg-white border rounded-full text-sm hover:bg-indigo-50 transition shrink-0">Buket ▾</button>
+                <div id="menu-buket" class="dropdown-menu hidden absolute left-0 mt-2 w-48 rounded-2xl shadow-xl bg-white border border-gray-100 z-40 p-1.5">
+                    <button onclick="renderGrid('Buket Uang')" class="block w-full text-left px-4 py-2.5 hover:bg-indigo-50 rounded-xl text-sm">Buket Uang</button>
+                    <button onclick="renderGrid('Buket Kain')" class="block w-full text-left px-4 py-2.5 hover:bg-indigo-50 rounded-xl text-sm">Buket Kain</button>
+                    <button onclick="renderGrid('Buket Jajan')" class="block w-full text-left px-4 py-2.5 hover:bg-indigo-50 rounded-xl text-sm">Buket Jajan</button>
+                    <button onclick="renderGrid('Buket Barang')" class="block w-full text-left px-4 py-2.5 hover:bg-indigo-50 rounded-xl text-sm">Buket Barang</button>
+                </div>
+            </div>
+
+            <div class="relative inline-block text-left">
+                <button onclick="toggleDropdown('menu-hantaran'); event.stopPropagation();" class="btn-dropdown px-5 py-2 bg-white border rounded-full text-sm hover:bg-indigo-50 transition shrink-0">Hantaran ▾</button>
+                <div id="menu-hantaran" class="dropdown-menu hidden absolute left-0 mt-2 w-48 rounded-2xl shadow-xl bg-white border border-gray-100 z-40 p-1.5">
+                    <button onclick="renderGrid('Hantaran Lamaran')" class="block w-full text-left px-4 py-2.5 hover:bg-indigo-50 rounded-xl text-sm">Lamaran</button>
+                    <button onclick="renderGrid('Hantaran Pernikahan')" class="block w-full text-left px-4 py-2.5 hover:bg-indigo-50 rounded-xl text-sm">Pernikahan</button>
+                    <button onclick="renderGrid('Hantaran Bayi')" class="block w-full text-left px-4 py-2.5 hover:bg-indigo-50 rounded-xl text-sm">Bayi</button>
+                </div>
+            </div>
+
+            <div class="relative inline-block text-left">
+                <button onclick="toggleDropdown('menu-undangan'); event.stopPropagation();" class="btn-dropdown px-5 py-2 bg-white border rounded-full text-sm hover:bg-indigo-50 transition shrink-0">Undangan ▾</button>
+                <div id="menu-undangan" class="dropdown-menu hidden absolute left-0 mt-2 w-48 rounded-2xl shadow-xl bg-white border border-gray-100 z-40 p-1.5">
+                    <button onclick="renderGrid('Undangan Softcover')" class="block w-full text-left px-4 py-2.5 hover:bg-indigo-50 rounded-xl text-sm">Softcover</button>
+                    <button onclick="renderGrid('Undangan HVS')" class="block w-full text-left px-4 py-2.5 hover:bg-indigo-50 rounded-xl text-sm">Undangan HVS</button>
+                </div>
+            </div>
+
+            <div class="relative inline-block text-left">
+                <button onclick="toggleDropdown('menu-henna'); event.stopPropagation();" class="btn-dropdown px-5 py-2 bg-white border rounded-full text-sm hover:bg-indigo-50 transition shrink-0">Henna ▾</button>
+                <div id="menu-henna" class="dropdown-menu hidden absolute left-0 mt-2 w-48 rounded-2xl shadow-xl bg-white border border-gray-100 z-40 p-1.5">
+                    <button onclick="renderGrid('Henna Putih')" class="block w-full text-left px-4 py-2.5 hover:bg-indigo-50 rounded-xl text-sm">Henna Putih</button>
+                    <button onclick="renderGrid('Henna Marron')" class="block w-full text-left px-4 py-2.5 hover:bg-indigo-50 rounded-xl text-sm">Henna Marron</button>
+                    <button onclick="renderGrid('Henna Emas')" class="block w-full text-left px-4 py-2.5 hover:bg-indigo-50 rounded-xl text-sm">Henna Emas</button>
+                </div>
+            </div>
+
+            <button onclick="renderGrid('Mahar Pernikahan')" class="px-5 py-2 bg-white border rounded-full text-sm hover:bg-indigo-50 transition shrink-0">Mahar Pernikahan</button>
+        </div>
+
+        <!-- PRODUCT GRID -->
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8"></div>
+    </main>
+
+    <!-- FOOTER / ALAMAT BAWAH -->
+    <footer class="bg-white border-t border-gray-100 py-8 mt-20 text-center px-4">
+        <div class="max-w-6xl mx-auto">
+            <p class="font-bold text-gray-900">Farza Shop & Art</p>
+            <p class="text-sm text-gray-500 mt-2 max-w-md mx-auto leading-relaxed">
+                Dusun Sidodadi RT 02 RW 03, Desa Sentonorejo, Kecamatan Trowulan, Kabupaten Mojokerto.
+            </p>
+            <p class="text-xs text-gray-400 mt-6">&copy; 2026 Farza Shop & Art. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        const waNumber = "6285645042452"; 
+        let products = JSON.parse(localStorage.getItem('products')) || [];
+        let isAdmin = false;
+        let currentFilter = 'Semua';
+
+        document.addEventListener("DOMContentLoaded", () => {
+            // Pengondisian awal agar field file required di mode normal
+            document.getElementById('pFotoFile').required = true;
+            renderGrid('Semua');
+        });
+
+        // FUNGSI RENDER GRID
+        function renderGrid(filter) {
+            currentFilter = filter;
+            const data = filter === 'Semua' ? products : products.filter(p => p.kategori === filter);
+            const grid = document.getElementById('productGrid');
+            
+            if (data.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12 bg-white rounded-3xl border border-dashed border-gray-200">
+                        <p class="text-gray-400 text-sm">Belum ada produk untuk kategori "${filter}".</p>
+                    </div>`;
+                return;
+            }
+
+            grid.innerHTML = data.map(p => {
+                const textWA = `Halo Farza Shop, saya tertarik dan ingin memesan produk ini:\n\n*Nama Produk:* ${p.nama}\n*Kategori:* ${p.kategori}\n*Harga:* Rp ${parseInt(p.harga).toLocaleString()}\n\nMohon informasi selanjutnya ya. Terima kasih.`;
+                const encodedWA = encodeURIComponent(textWA);
+
+                return `
+                    <div class="bg-white rounded-3xl p-4 shadow-sm border border-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between">
+                        <div>
+                            <img src="${p.foto}" onerror="this.src='https://placehold.co/600x400?text=Farza+Art'" class="w-full h-56 object-cover rounded-2xl mb-4 bg-gray-100">
+                            <div class="text-[10px] font-bold text-indigo-600 uppercase tracking-wider">${p.kategori}</div>
+                            <h3 class="text-base font-bold mt-1 text-gray-900 line-clamp-2">${p.nama}</h3>
+                            <p class="text-indigo-600 font-extrabold mt-2 text-lg">Rp ${parseInt(p.harga).toLocaleString('id-ID')}</p>
+                        </div>
+                        <div class="mt-4">
+                            ${isAdmin ? `
+                                <div class="flex flex-col gap-2">
+                                    <button onclick="editP(${p.id})" class="w-full bg-amber-500 hover:bg-amber-600 text-white py-2 rounded-xl text-sm font-medium transition shadow-sm flex items-center justify-center gap-1">✏️ Edit Produk</button>
+                                    <button onclick="deleteP(${p.id})" class="w-full bg-red-500 hover:bg-red-600 text-white py-2 rounded-xl text-sm font-medium transition shadow-sm flex items-center justify-center gap-1">🗑️ Hapus Produk</button>
+                                </div>
+                            ` : `
+                                <a href="https://wa.me/${waNumber}?text=${encodedWA}" target="_blank" class="block text-center w-full bg-green-600 hover:bg-green-700 text-white py-2.5 rounded-xl text-sm font-bold transition shadow-sm flex items-center justify-center gap-2">
+                                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.513 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.713-1.457L0 24zm6.59-4.846c1.66.986 3.288 1.474 4.96 1.474 5.4 0 9.793-4.393 9.796-9.796.002-2.618-1.01-5.08-2.851-6.92C16.65 2.07 14.195.95 11.581.95c-5.404 0-9.8 4.397-9.802 9.8-.001 1.737.476 3.428 1.38 4.912l-.993 3.629 3.72-.976zm11.238-6.195c-.297-.148-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.148-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.174.2-.298.3-.497.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.199 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414-.074-.124-.272-.198-.57-.347z"/></svg>
+                                    Pesan via WhatsApp
+                                </a>
+                            `}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // FUNGSI AUTHENTICATION (Login Sederhana)
+        function handleAuth() {
+            if (!isAdmin) {
+                let password = prompt("Masukkan Password Admin:");
+                if (password === "adminfarza") {
+                    isAdmin = true;
+                    document.getElementById('adminPanel').classList.remove('hidden');
+                    document.getElementById('authBtn').innerText = "Logout Admin";
+                    document.getElementById('authBtn').classList.replace('bg-gray-950', 'bg-red-600');
+                    renderGrid(currentFilter);
+                } else if (password !== null) {
+                    alert("Password salah!");
+                }
+            } else {
+                isAdmin = false;
+                resetFormAdmin();
+                document.getElementById('adminPanel').classList.add('hidden');
+                document.getElementById('authBtn').innerText = "Login Admin";
+                document.getElementById('authBtn').classList.replace('bg-red-600', 'bg-gray-950');
+                renderGrid(currentFilter);
+            }
+        }
+
+        // FUNGSI UTAMA TAMBAH & EDIT PRODUK
+        function saveProduct(e) {
+            e.preventDefault();
+            
+            const pId = document.getElementById('pId').value;
+            const nama = document.getElementById('pNama').value;
+            const kategori = document.getElementById('pKategori').value;
+            const harga = document.getElementById('pHarga').value;
+            const fileInput = document.getElementById('pFotoFile');
+            const file = fileInput.files[0];
+
+            // Aksi Jika Ada File Foto Baru di-Upload
+            if (file) {
+                const reader = new FileReader();
+                reader.onloadend = function() {
+                    const base64Data = reader.result;
+                    processSaveOrUpdate(pId, nama, kategori, harga, base64Data);
+                };
+                reader.readAsDataURL(file);
+            } else {
+                // Mode Edit Tanpa Mengubah Foto Lama
+                if (pId) {
+                    const existingProduct = products.find(p => p.id == pId);
+                    const oldFoto = existingProduct ? existingProduct.foto : '';
+                    processSaveOrUpdate(pId, nama, kategori, harga, oldFoto);
+                } else {
+                    alert("Harap pilih file foto produk terlebih dahulu.");
+                }
+            }
+        }
+
+        // Eksekutor Penyimpanan ke LocalStorage
+        function processSaveOrUpdate(id, nama, kategori, harga, fotoData) {
+            if (id) {
+                // 1. Logika EDIT / UPDATE
+                products = products.map(p => {
+                    if (p.id == id) {
+                        return { id: p.id, nama, kategori, harga, foto: fotoData };
+                    }
+                    return p;
+                });
+                alert('Produk Berhasil Diperbarui!');
+            } else {
+                // 2. Logika TAMBAH BARU
+                const newProduct = {
+                    id: Date.now(),
+                    nama,
+                    kategori,
+                    harga,
+                    foto: fotoData
+                };
+                products.push(newProduct);
+                alert('Produk baru berhasil ditambahkan!');
+            }
+
+            localStorage.setItem('products', JSON.stringify(products));
+            resetFormAdmin();
+            renderGrid(currentFilter);
+        }
+
+        // FUNGSI MEMicu MODE EDIT (Naikkan Data ke Form)
+        function editP(id) {
+            const prod = products.find(p => p.id == id);
+            if (!prod) return;
+
+            // Isi nilai form dengan data produk terpilih
+            document.getElementById('pId').value = prod.id;
+            document.getElementById('pNama').value = prod.nama;
+            document.getElementById('pKategori').value = prod.kategori;
+            document.getElementById('pHarga').value = prod.harga;
+            
+            // Ubah tampilan form ke mode Edit
+            document.getElementById('formTitle').innerText = "Edit Data Produk";
+            document.getElementById('submitBtn').innerText = "Update Produk";
+            document.getElementById('submitBtn').classList.replace('bg-indigo-600', 'bg-amber-500');
+            document.getElementById('submitBtn').classList.replace('hover:bg-indigo-700', 'hover:bg-amber-600');
+            document.getElementById('cancelEditBtn').classList.remove('hidden');
+            
+            // Foto tidak wajib diisi ulang saat mengedit
+            document.getElementById('pFotoFile').required = false;
+
+            // Scroll otomatis ke area form admin agar nyaman
+            window.scrollTo({ top: document.getElementById('adminPanel').offsetTop - 100, behavior: 'smooth' });
+        }
+
+        // RESET FORM KEMBALI KE MODE TAMBAH NORMAL
+        function resetFormAdmin() {
+            document.getElementById('productForm').reset();
+            document.getElementById('pId').value = "";
+            
+            document.getElementById('formTitle').innerText = "Kelola Produk (Admin)";
+            document.getElementById('submitBtn').innerText = "Simpan Produk";
+            document.getElementById('submitBtn').classList.replace('bg-amber-500', 'bg-indigo-600');
+            document.getElementById('submitBtn').classList.replace('hover:bg-amber-600', 'hover:bg-indigo-700');
+            document.getElementById('cancelEditBtn').classList.add('hidden');
+            
+            document.getElementById('pFotoFile').required = true;
+        }
+
+        // FUNGSI HAPUS PRODUK
+        function deleteP(id) {
+            if (confirm("Apakah Anda yakin ingin menghapus produk ini?")) {
+                products = products.filter(p => p.id !== id);
+                localStorage.setItem('products', JSON.stringify(products));
+                // Jika sedang mengedit produk yang dihapus, reset formnya
+                if(document.getElementById('pId').value == id) {
+                    resetFormAdmin();
+                }
+                renderGrid(currentFilter);
+            }
+        }
+    </script>
+</body>
+</html>
